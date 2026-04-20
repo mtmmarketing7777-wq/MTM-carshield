@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTM CarShield — Premium Car Protection Membership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black-deep: #0A0A0A;
+    --black-soft: #121212;
+    --black-card: #161616;
+    --gold: #D4AF37;
+    --gold-light: #F5E6B3;
+    --gold-dark: #A08520;
+    --white: #FFFFFF;
+    --gray: #BFBFBF;
+    --gray-dark: #666666;
+    --gold-gradient: linear-gradient(135deg, #F5E6B3 0%, #D4AF37 50%, #A08520 100%);
+    --gold-gradient-h: linear-gradient(135deg, #F5E6B3 0%, #E8C94B 50%, #D4AF37 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black-deep);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212,175,55,0.1);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 700;
+    letter-spacing: 6px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+
+  .logo span { font-weight: 300; }
+
+  nav ul {
+    list-style: none; display: flex; gap: 40px;
+  }
+
+  nav ul a {
+    color: var(--gray); text-decoration: none;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold-gradient);
+    color: var(--black-deep) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    letter-spacing: 1.5px !important;
+    transition: opacity 0.3s !important;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* ======= HERO ======= */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(212,175,55,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(212,175,55,0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #0A0A0A 0%, #0d0d0d 40%, #0A0A0A 100%);
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: perspective(800px) rotateX(15deg) translateY(0); }
+    100% { transform: perspective(800px) rotateX(15deg) translateY(60px); }
+  }
+
+  /* Car silhouette glow */
+  .hero-car {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 320px;
+    background: linear-gradient(to top, rgba(212,175,55,0.03) 0%, transparent 100%);
+  }
+
+  .hero-car::before {
+    content: '';
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 60px 20px rgba(212,175,55,0.15);
+    animation: lineGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes lineGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* SVG Car */
+  .car-svg {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    width: 700px; opacity: 0.25;
+    filter: drop-shadow(0 0 40px rgba(212,175,55,0.3));
+  }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    text-align: center; max-width: 900px; padding: 0 40px;
+    animation: fadeUp 1.2s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    padding: 8px 20px; border-radius: 100px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 30px;
+    animation: fadeUp 1s ease-out 0.2s both;
+  }
+
+  .hero-badge::before { content: '◆'; font-size: 8px; }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 7vw, 82px);
+    font-weight: 600; line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    animation: fadeUp 1s ease-out 0.4s both;
+  }
+
+  .hero h1 .gold-word {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    font-size: 15px; color: var(--gray);
+    line-height: 1.8; max-width: 560px; margin: 0 auto 44px;
+    font-weight: 300; letter-spacing: 0.3px;
+    animation: fadeUp 1s ease-out 0.6s both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 1s ease-out 0.8s both;
+  }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold-gradient);
+    color: var(--black-deep);
+    padding: 16px 36px; border-radius: 3px;
+    font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 0 40px rgba(212,175,55,0.25);
+    position: relative; overflow: hidden;
+  }
+
+  .btn-gold::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 60px rgba(212,175,55,0.4); }
+  .btn-gold:hover::after { opacity: 1; }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent;
+    color: var(--gold);
+    padding: 16px 36px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; cursor: pointer;
+    border: 1px solid rgba(212,175,55,0.5);
+    transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+
+  .hero-stats {
+    position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 60px; z-index: 10;
+    animation: fadeUp 1s ease-out 1s both;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gray-dark); margin-top: 6px;
+  }
+
+  .stat-divider {
+    width: 1px; background: rgba(212,175,55,0.2);
+  }
+
+  /* ======= SECTION BASE ======= */
+  section { padding: 120px 60px; max-width: 1300px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 30px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 600; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-title .gold { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+  .section-sub {
+    font-size: 14px; color: var(--gray);
+    line-height: 1.8; max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ======= PROBLEM SECTION ======= */
+  .problem-section {
+    background: var(--black-soft);
+    padding: 120px 0;
+    border-top: 1px solid rgba(212,175,55,0.08);
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+  }
+
+  .problem-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+
+  .problem-header { text-align: center; margin-bottom: 80px; }
+
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+
+  .problem-card {
+    background: var(--black-card);
+    padding: 52px 44px;
+    border: 1px solid rgba(212,175,55,0.12);
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .problem-card:hover {
+    border-color: rgba(212,175,55,0.4);
+    background: #1a1a1a;
+    transform: translateY(-4px);
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(212,175,55,0.06) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .problem-card:hover::before { opacity: 1; }
+
+  .prob-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 700;
+    color: rgba(212,175,55,0.08);
+    position: absolute; top: 20px; right: 30px;
+    line-height: 1;
+  }
+
+  .prob-icon {
+    width: 52px; height: 52px; margin-bottom: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 2px;
+  }
+
+  .prob-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; }
+
+  .problem-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600; margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .problem-card p { font-size: 13px; color: var(--gray); line-height: 1.8; font-weight: 300; }
+
+  /* ======= SOLUTION SECTION ======= */
+  .solution-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+  }
+
+  .solution-visual {
+    position: relative; height: 500px;
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 4px; overflow: hidden;
+  }
+
+  .solution-visual-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(212,175,55,0.1) 0%, rgba(10,10,10,0.9) 70%),
+      linear-gradient(135deg, #121212 0%, #0a0a0a 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .shield-graphic {
+    width: 200px; height: 200px; position: relative;
+  }
+
+  .shield-graphic svg { width: 100%; height: 100%; }
+
+  .solution-features { list-style: none; margin-top: 40px; }
+
+  .solution-features li {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300;
+  }
+
+  .feat-check {
+    width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;
+    background: var(--gold-gradient);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--black-deep); font-weight: 700;
+  }
+
+  /* ======= BENEFITS ======= */
+  .benefits-section {
+    background: var(--black-deep);
+    padding: 120px 0;
+  }
+
+  .benefits-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+
+  .benefits-header { text-align: center; margin-bottom: 80px; }
+
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+
+  .benefit-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(212,175,55,0.1);
+    padding: 44px 32px;
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s; text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .benefit-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold-gradient);
+    transform: scaleX(0); transition: transform 0.4s;
+  }
+
+  .benefit-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-6px); background: rgba(212,175,55,0.03); }
+  .benefit-card:hover::after { transform: scaleX(1); }
+
+  .benefit-icon {
+    width: 64px; height: 64px; margin: 0 auto 24px;
+    background: rgba(212,175,55,0.08);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.4s;
+  }
+  .benefit-card:hover .benefit-icon {
+    background: rgba(212,175,55,0.15);
+    box-shadow: 0 0 30px rgba(212,175,55,0.2);
+  }
+
+  .benefit-icon svg { width: 28px; height: 28px; stroke: var(--gold); fill: none; }
+
+  .benefit-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; margin-bottom: 12px;
+  }
+
+  .benefit-card p { font-size: 12px; color: var(--gray); line-height: 1.8; font-weight: 300; }
+
+  /* ======= HOW IT WORKS ======= */
+  .how-section {
+    background: var(--black-soft);
+    border-top: 1px solid rgba(212,175,55,0.08);
+    border-bottom: 1px solid rgba(212,175,55,0.08);
+    padding: 120px 0;
+  }
+
+  .how-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+
+  .steps-row {
+    display: flex; align-items: flex-start; gap: 0;
+    margin-top: 80px; position: relative;
+  }
+
+  .steps-row::before {
+    content: '';
+    position: absolute; top: 36px; left: calc(33.3% / 2); right: calc(33.3% / 2);
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), rgba(212,175,55,0.3), var(--gold));
+  }
+
+  .step {
+    flex: 1; text-align: center; padding: 0 40px; position: relative;
+  }
+
+  .step-num {
+    width: 72px; height: 72px; margin: 0 auto 28px;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black-soft);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    position: relative; z-index: 1;
+    box-shadow: 0 0 40px rgba(212,175,55,0.15);
+  }
+
+  .step-num-wrap {
+    width: 72px; height: 72px; margin: 0 auto 28px;
+    border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--black-soft);
+    position: relative; z-index: 1;
+    box-shadow: 0 0 40px rgba(212,175,55,0.15);
+  }
+
+  .step h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; margin-bottom: 12px;
+  }
+
+  .step p { font-size: 12px; color: var(--gray); line-height: 1.8; font-weight: 300; }
+
+  /* ======= TESTIMONIAL ======= */
+  .testimonial-section { padding: 120px 60px; max-width: 1300px; margin: 0 auto; }
+
+  .testimonial-wrap {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center;
+  }
+
+  .testimonial-left .section-sub { max-width: 380px; }
+
+  .testimonial-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(212,175,55,0.2);
+    padding: 52px;
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+
+  .testimonial-card::before {
+    content: '\201C';
+    position: absolute; top: 20px; left: 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; line-height: 1;
+    color: rgba(212,175,55,0.08); font-weight: 700;
+    pointer-events: none;
+  }
+
+  .stars { color: var(--gold); font-size: 16px; letter-spacing: 3px; margin-bottom: 24px; }
+
+  .testimonial-card blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400;
+    line-height: 1.7; color: rgba(255,255,255,0.9);
+    font-style: italic; margin-bottom: 32px;
+    position: relative; z-index: 1;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .reviewer-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    border: 2px solid rgba(212,175,55,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: var(--gold);
+  }
+
+  .reviewer-name { font-weight: 600; font-size: 14px; }
+
+  .reviewer-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .reviewer-badge::before { content: '✓'; }
+
+  /* ======= PRICING ======= */
+  .pricing-section {
+    background: var(--black-soft);
+    border-top: 1px solid rgba(212,175,55,0.08);
+    padding: 120px 0;
+  }
+
+  .pricing-inner { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
+
+  .pricing-header { text-align: center; margin-bottom: 80px; }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start;
+  }
+
+  .pricing-card {
+    background: var(--black-card);
+    border: 1px solid rgba(212,175,55,0.12);
+    padding: 52px 40px;
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .pricing-card:hover { transform: translateY(-8px); border-color: rgba(212,175,55,0.3); }
+
+  .pricing-card.featured {
+    border-color: rgba(212,175,55,0.5);
+    background: linear-gradient(180deg, rgba(212,175,55,0.08) 0%, var(--black-card) 30%);
+    transform: scale(1.04);
+    box-shadow: 0 0 80px rgba(212,175,55,0.15), 0 0 0 1px rgba(212,175,55,0.3);
+  }
+
+  .pricing-card.featured:hover { transform: scale(1.04) translateY(-8px); }
+
+  .popular-tag {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    background: var(--gold-gradient);
+    color: var(--black-deep);
+    font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .plan-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    margin-top: 16px;
+  }
+
+  .plan-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .plan-price sup { font-size: 24px; vertical-align: super; }
+  .plan-period { font-size: 12px; color: var(--gray); margin-bottom: 36px; }
+
+  .plan-features {
+    list-style: none; margin-bottom: 40px;
+  }
+
+  .plan-features li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 12px; color: var(--gray); font-weight: 300;
+  }
+
+  .plan-features li::before {
+    content: '◆'; font-size: 6px; color: var(--gold); flex-shrink: 0;
+  }
+
+  /* ======= URGENCY ======= */
+  .urgency-section {
+    background: var(--black-deep);
+    padding: 120px 0; text-align: center;
+    border-top: 1px solid rgba(212,175,55,0.08);
+  }
+
+  .urgency-inner { max-width: 900px; margin: 0 auto; padding: 0 60px; }
+
+  .urgency-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 600; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .urgency-section p {
+    font-size: 15px; color: var(--gray);
+    line-height: 1.8; margin-bottom: 50px; font-weight: 300;
+  }
+
+  /* ======= FINAL CTA ======= */
+  .final-section {
+    background: var(--black-soft);
+    padding: 120px 0;
+    border-top: 1px solid rgba(212,175,55,0.08);
+  }
+
+  .final-inner { max-width: 1100px; margin: 0 auto; padding: 0 60px; }
+
+  .final-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+
+  .form-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(212,175,55,0.15);
+    padding: 52px;
+    border-radius: 4px; backdrop-filter: blur(20px);
+  }
+
+  .form-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 600; margin-bottom: 8px;
+  }
+
+  .form-card p { font-size: 12px; color: var(--gray); margin-bottom: 36px; font-weight: 300; }
+
+  .form-field {
+    margin-bottom: 20px;
+  }
+
+  .form-field label {
+    display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; font-weight: 500;
+  }
+
+  .form-field input, .form-field select {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(212,175,55,0.15);
+    border-radius: 2px; color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px; outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+
+  .form-field input:focus, .form-field select:focus { border-color: rgba(212,175,55,0.5); }
+  .form-field input::placeholder { color: var(--gray-dark); }
+
+  .form-field select option { background: #1a1a1a; }
+
+  .final-contact h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; margin-bottom: 16px;
+  }
+
+  .final-contact p { font-size: 13px; color: var(--gray); line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+
+  .contact-options { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-btn {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 28px;
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 3px;
+    text-decoration: none; color: var(--white);
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .contact-btn:hover { border-color: var(--gold); background: rgba(212,175,55,0.05); }
+
+  .contact-btn-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(212,175,55,0.1);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-btn-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+
+  .contact-btn-text strong { display: block; font-size: 13px; font-weight: 600; }
+  .contact-btn-text span { font-size: 11px; color: var(--gray); }
+
+  /* ======= FOOTER ======= */
+  footer {
+    padding: 40px 60px;
+    border-top: 1px solid rgba(212,175,55,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: var(--gray-dark); letter-spacing: 1px;
+  }
+
+  footer .logo { font-size: 20px; }
+
+  /* ======= FLOATING WHATSAPP ======= */
+  .wa-float {
+    position: fixed; bottom: 36px; right: 36px;
+    width: 64px; height: 64px;
+    background: var(--gold-gradient);
+    border-radius: 50%; z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 30px rgba(212,175,55,0.4);
+    animation: waPulse 2.5s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+
+  .wa-float:hover { transform: scale(1.1) !important; animation: none; }
+
+  @keyframes waPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 4px 30px rgba(212,175,55,0.4); }
+    50% { transform: scale(1.06); box-shadow: 0 4px 50px rgba(212,175,55,0.6); }
+  }
+
+  .wa-float svg { width: 32px; height: 32px; fill: var(--black-deep); }
+
+  .wa-float::before {
+    content: '';
+    position: absolute; inset: -8px;
+    border: 2px solid rgba(212,175,55,0.3);
+    border-radius: 50%;
+    animation: ripple 2.5s ease-in-out infinite;
+  }
+
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* ======= EXIT POPUP ======= */
+  .popup-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.4s;
+    backdrop-filter: blur(8px);
+  }
+  .popup-overlay.show { opacity: 1; pointer-events: all; }
+
+  .popup {
+    background: #111;
+    border: 1px solid rgba(212,175,55,0.3);
+    padding: 60px 52px; max-width: 500px; width: 90%;
+    border-radius: 4px; text-align: center; position: relative;
+    box-shadow: 0 0 100px rgba(212,175,55,0.15);
+    transform: scale(0.95); transition: transform 0.4s;
+  }
+  .popup-overlay.show .popup { transform: scale(1); }
+
+  .popup-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--gray-dark);
+    font-size: 24px; cursor: pointer; padding: 4px;
+    transition: color 0.3s;
+  }
+  .popup-close:hover { color: var(--gold); }
+
+  .popup-icon {
+    width: 60px; height: 60px; margin: 0 auto 24px;
+    background: rgba(212,175,55,0.1);
+    border: 1px solid rgba(212,175,55,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+
+  .popup h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px; font-weight: 600; margin-bottom: 12px;
+  }
+
+  .popup p { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 32px; font-weight: 300; }
+
+  /* MOBILE BOTTOM BAR */
+  .mobile-wa-bar {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    padding: 12px 20px;
+    background: linear-gradient(to right, #0a0a0a, #121212);
+    border-top: 1px solid rgba(212,175,55,0.2);
+  }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 1024px) {
+    section { padding: 80px 40px; }
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .solution-grid { grid-template-columns: 1fr; gap: 60px; }
+    .solution-visual { height: 300px; }
+    nav ul { display: none; }
+    nav { padding: 20px 30px; }
+  }
+
+  @media (max-width: 768px) {
+    .problem-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card.featured { transform: scale(1); }
+    .final-grid { grid-template-columns: 1fr; }
+    .testimonial-wrap { grid-template-columns: 1fr; }
+    .hero-stats { gap: 30px; }
+    .stat-divider { display: none; }
+    .steps-row { flex-direction: column; gap: 48px; }
+    .steps-row::before { display: none; }
+    section { padding: 80px 24px; }
+    .problem-inner, .benefits-inner, .how-inner, .pricing-inner, .final-inner { padding: 0 24px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 30px 24px; }
+    .wa-float { display: none; }
+    .mobile-wa-bar { display: block; }
+  }
+
+  /* Scroll animations */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">MTM <span>CarShield</span></a>
+  <ul>
+    <li><a href="#protection">Protection</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="nav-cta">Get Protected</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Car SVG Silhouette -->
+  <svg class="car-svg" viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+    <path d="M80 140 L100 100 L160 80 L240 60 L360 55 L460 60 L540 80 L590 100 L620 140 L620 155 L80 155 Z" fill="rgba(212,175,55,0.15)" stroke="rgba(212,175,55,0.4)" stroke-width="1.5"/>
+    <circle cx="175" cy="158" r="28" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="2"/>
+    <circle cx="175" cy="158" r="14" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+    <circle cx="520" cy="158" r="28" fill="none" stroke="rgba(212,175,55,0.3)" stroke-width="2"/>
+    <circle cx="520" cy="158" r="14" fill="rgba(212,175,55,0.1)" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+    <path d="M230 80 L260 65 L380 60 L440 65 L460 80" fill="none" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+    <!-- Headlights -->
+    <ellipse cx="95" cy="115" rx="12" ry="6" fill="rgba(212,175,55,0.4)"/>
+    <ellipse cx="605" cy="115" rx="12" ry="6" fill="rgba(212,175,55,0.2)"/>
+    <!-- Window reflection -->
+    <path d="M235 79 L260 64 L380 59 L440 64 L455 79" fill="rgba(212,175,55,0.05)" stroke="none"/>
+  </svg>
+
+  <div class="hero-car"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Premium Car Protection Membership</div>
+    <h1>Drive with Complete<br><span class="gold-word">Peace of Mind</span></h1>
+    <p>MTM CarShield Membership protects you from unexpected repair costs — simple, transparent, and built for modern drivers.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="btn-gold" target="_blank">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <a href="#pricing" class="btn-outline">Check Your Coverage</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">Members Protected</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">$850K+</div>
+      <div class="stat-label">Repairs Covered</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">4.9★</div>
+      <div class="stat-label">Member Rating</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM SECTION -->
+<div class="problem-section">
+  <div class="problem-inner">
+    <div class="problem-header reveal">
+      <div class="section-label" style="justify-content:center">The Risk You're Living With</div>
+      <h2 class="section-title">Every Driver Faces<br>These <span class="gold">Hidden Threats</span></h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <span class="prob-num">01</span>
+        <div class="prob-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+        </div>
+        <h3>Expensive Repairs</h3>
+        <p>A single major repair — engine failure, transmission issues, electrical faults — can cost thousands of dollars, draining savings without warning.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <span class="prob-num">02</span>
+        <div class="prob-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+        </div>
+        <h3>Unexpected Breakdowns</h3>
+        <p>Cars break down at the worst possible times — on expressways, before important appointments. The stress and inconvenience can be overwhelming.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <span class="prob-num">03</span>
+        <div class="prob-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6L9 12.75l4.286-4.286a11.948 11.948 0 014.306 6.43l.776 2.898m0 0l3.182-5.511m-3.182 5.51l-5.511-3.181"/></svg>
+        </div>
+        <h3>Financial Stress</h3>
+        <p>Unplanned repair bills create serious financial anxiety. Without protection, you're always just one breakdown away from a significant financial setback.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION SECTION -->
+<section id="protection">
+  <div class="solution-grid">
+    <div class="reveal">
+      <div class="section-label">The MTM Difference</div>
+      <h2 class="section-title">A Smarter Way to<br><span class="gold">Protect Your Car</span></h2>
+      <p class="section-sub">MTM CarShield delivers comprehensive car protection with zero complexity. One membership, total coverage, absolute peace of mind.</p>
+      <ul class="solution-features">
+        <li><span class="feat-check">✓</span>Covers major mechanical and electrical failures across all makes and models</li>
+        <li><span class="feat-check">✓</span>Fast-track claims with no lengthy paperwork or hidden exclusions</li>
+        <li><span class="feat-check">✓</span>24/7 roadside assistance and dedicated support team on standby</li>
+        <li><span class="feat-check">✓</span>Transparent pricing — no surprise deductibles or coverage gaps</li>
+        <li><span class="feat-check">✓</span>Transferable membership adds resale value to your vehicle</li>
+      </ul>
+    </div>
+    <div class="solution-visual reveal reveal-delay-2">
+      <div class="solution-visual-bg">
+        <div class="shield-graphic">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5E6B3"/>
+                <stop offset="50%" stop-color="#D4AF37"/>
+                <stop offset="100%" stop-color="#A08520"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path d="M100 10 L170 40 L170 110 Q170 165 100 200 Q30 165 30 110 L30 40 Z" fill="none" stroke="url(#shieldGrad)" stroke-width="2" filter="url(#glow)" opacity="0.9"/>
+            <path d="M100 25 L158 50 L158 110 Q158 155 100 186 Q42 155 42 110 L42 50 Z" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+            <path d="M75 105 L92 122 L128 86" stroke="url(#shieldGrad)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+            <text x="100" y="148" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="13" fill="rgba(212,175,55,0.6)" letter-spacing="4">MTM</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<div class="benefits-section" id="benefits">
+  <div class="benefits-inner">
+    <div class="benefits-header reveal">
+      <div class="section-label" style="justify-content:center">Why Members Choose MTM</div>
+      <h2 class="section-title">Protection That Pays<br>for <span class="gold">Itself</span></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Financial Protection</h3>
+        <p>Cap your repair expenses at a predictable monthly amount. Never face a four-figure repair bill without coverage again.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <h3>Peace of Mind</h3>
+        <p>Drive with total confidence knowing every journey is backed by comprehensive coverage and expert support.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <h3>Simple Process</h3>
+        <p>One WhatsApp message to activate. Claims processed within 24 hours. No paperwork, no stress, no waiting.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+        </div>
+        <h3>Reliable Support</h3>
+        <p>Dedicated human support team available 7 days a week. We handle everything so you can focus on driving.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-section">
+  <div class="how-inner">
+    <div style="text-align:center" class="reveal">
+      <div class="section-label" style="justify-content:center">Effortless Activation</div>
+      <h2 class="section-title">Get Protected in<br><span class="gold">3 Simple Steps</span></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step reveal reveal-delay-1">
+        <div class="step-num-wrap">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">01</span>
+        </div>
+        <h3>Choose Your Plan</h3>
+        <p>Select the coverage level that matches your vehicle and driving needs — Basic, Standard, or Premium Full Coverage.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-num-wrap">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">02</span>
+        </div>
+        <h3>Activate Membership</h3>
+        <p>Message us on WhatsApp to confirm your details. Your membership activates within 24 hours — no waiting, no hassle.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-num-wrap">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">03</span>
+        </div>
+        <h3>Drive Stress-Free</h3>
+        <p>Every journey is fully protected. When you need us, one call or message connects you to expert support immediately.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div class="testimonial-wrap">
+    <div class="reveal">
+      <div class="section-label">Real Members, Real Results</div>
+      <h2 class="section-title">Trusted by<br>Thousands of<br><span class="gold">Singapore Drivers</span></h2>
+      <p class="section-sub" style="margin-top:20px">Join over 2,400 members who drive with complete confidence every single day.</p>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <blockquote>
+        "Got the CarShield membership recently and I'm really happy with it. The process was simple, and everything was explained clearly. It gives me peace of mind knowing I'm covered for unexpected repairs. Definitely worth it!"
+      </blockquote>
+      <div class="reviewer">
+        <div class="reviewer-avatar">J</div>
+        <div>
+          <div class="reviewer-name">James T.</div>
+          <div class="reviewer-badge">Verified Customer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="pricing-header reveal">
+      <div class="section-label" style="justify-content:center">Membership Plans</div>
+      <h2 class="section-title">Choose Your Level of<br><span class="gold">Protection</span></h2>
+      <p class="section-sub" style="margin: 0 auto; text-align:center">All plans include 24/7 support, roadside assistance, and fast claims processing.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal reveal-delay-1">
+        <div class="plan-name">Basic Protection</div>
+        <div class="plan-price"><sup>$</sup>88</div>
+        <div class="plan-period">per month · 12-month membership</div>
+        <ul class="plan-features">
+          <li>Engine & Drivetrain Coverage</li>
+          <li>24/7 Roadside Assistance</li>
+          <li>Claims Support</li>
+          <li>Up to $2,000 Annual Benefit</li>
+          <li>WhatsApp Priority Support</li>
+        </ul>
+        <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%27m%20interested%20in%20Basic%20Protection" class="btn-gold" style="width:100%;justify-content:center" target="_blank">Get Protected</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-2">
+        <div class="popular-tag">🔥 Most Popular</div>
+        <div class="plan-name">Standard Protection</div>
+        <div class="plan-price"><sup>$</sup>148</div>
+        <div class="plan-period">per month · 12-month membership</div>
+        <ul class="plan-features">
+          <li>All Basic Coverage</li>
+          <li>Electrical Systems Coverage</li>
+          <li>Air Conditioning Coverage</li>
+          <li>Up to $5,000 Annual Benefit</li>
+          <li>Dedicated Account Manager</li>
+          <li>Free Annual Inspection</li>
+        </ul>
+        <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%27m%20interested%20in%20Standard%20Protection" class="btn-gold" style="width:100%;justify-content:center" target="_blank">Get Protected</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-3">
+        <div class="plan-name">Premium Full Coverage</div>
+        <div class="plan-price"><sup>$</sup>228</div>
+        <div class="plan-period">per month · 12-month membership</div>
+        <ul class="plan-features">
+          <li>Complete All-Component Coverage</li>
+          <li>Wear & Tear Protection</li>
+          <li>Rental Car Reimbursement</li>
+          <li>Unlimited Annual Benefit</li>
+          <li>VIP Claims Processing</li>
+          <li>Transferable on Vehicle Sale</li>
+          <li>Priority Workshop Network</li>
+        </ul>
+        <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%27m%20interested%20in%20Premium%20Full%20Coverage" class="btn-gold" style="width:100%;justify-content:center" target="_blank">Get Protected</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- URGENCY SECTION -->
+<div class="urgency-section">
+  <div class="urgency-inner reveal">
+    <div class="section-label" style="justify-content:center">Act Now</div>
+    <h2>Don't wait for a breakdown<br>to <span style="background:var(--gold-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent">regret it.</span></h2>
+    <p>The average car repair in Singapore costs $1,200–$4,500. For less than the price of a single repair, MTM CarShield covers you for an entire year. Every day you delay is a day you're exposed.</p>
+    <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="btn-gold" style="display:inline-flex" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp Now
+    </a>
+  </div>
+</div>
+
+<!-- FINAL CTA SECTION -->
+<div class="final-section" id="contact">
+  <div class="final-inner">
+    <div style="text-align:center;margin-bottom:80px" class="reveal">
+      <div class="section-label" style="justify-content:center">Start Today</div>
+      <h2 class="section-title">Get Your MTM<br><span class="gold">Protection Now</span></h2>
+    </div>
+    <div class="final-grid">
+      <div class="form-card reveal reveal-delay-1">
+        <h3>Request a Callback</h3>
+        <p>Our team will reach out within 30 minutes during business hours.</p>
+        <div class="form-field">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+65 XXXX XXXX">
+        </div>
+        <div class="form-field">
+          <label>Car Model</label>
+          <input type="text" placeholder="e.g. Toyota Camry 2022">
+        </div>
+        <div class="form-field">
+          <label>Interested Plan</label>
+          <select>
+            <option>Basic Protection — $88/month</option>
+            <option selected>Standard Protection — $148/month</option>
+            <option>Premium Full Coverage — $228/month</option>
+          </select>
+        </div>
+        <button class="btn-gold" style="width:100%;justify-content:center;border:none;margin-top:8px" onclick="alert('Thank you! Our team will contact you shortly.')">
+          Get Instant Coverage
+        </button>
+      </div>
+      <div class="final-contact reveal reveal-delay-2">
+        <div class="section-label">Prefer Direct Contact</div>
+        <h3>Talk to Our<br>Protection Experts</h3>
+        <p>Our team is available 7 days a week to answer your questions, help you choose the right plan, and get you protected today.</p>
+        <div class="contact-options">
+          <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="contact-btn" target="_blank">
+            <div class="contact-btn-icon">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            <div class="contact-btn-text">
+              <strong>WhatsApp Us</strong>
+              <span>+65 8777 7788 · Instant Reply</span>
+            </div>
+          </a>
+          <a href="tel:+6587777788" class="contact-btn">
+            <div class="contact-btn-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="contact-btn-text">
+              <strong>Call Us Now</strong>
+              <span>+65 8777 7788 · Mon–Sun 9am–7pm</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">MTM <span>CarShield</span></a>
+  <span>© 2025 MTM CarShield. All rights reserved. Singapore.</span>
+  <span style="color:rgba(212,175,55,0.4)">Protection · Trust · Excellence</span>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- MOBILE BOTTOM BAR -->
+<div class="mobile-wa-bar">
+  <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="btn-gold" style="width:100%;justify-content:center;display:flex" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Chat on WhatsApp — Get Protected
+  </a>
+</div>
+
+<!-- EXIT POPUP -->
+<div class="popup-overlay" id="exitPopup">
+  <div class="popup">
+    <button class="popup-close" onclick="document.getElementById('exitPopup').classList.remove('show')">✕</button>
+    <div class="popup-icon">⚠️</div>
+    <h3>Protect your car<br>before it's too late.</h3>
+    <p>Every day without coverage is a risk. One unexpected repair could cost you thousands. MTM CarShield gives you complete protection from just $88/month.</p>
+    <a href="https://wa.me/6587777788?text=Hi%20MTM%2C%20I%20want%20to%20check%20CarShield%20membership" class="btn-gold" style="width:100%;justify-content:center;display:flex;margin-bottom:12px" target="_blank">
+      Chat on WhatsApp
+    </a>
+    <button onclick="document.getElementById('exitPopup').classList.remove('show')" style="background:none;border:none;color:var(--gray-dark);font-size:11px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;font-family:Montserrat,sans-serif;">I'll take the risk</button>
+  </div>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Exit intent popup
+  let popupShown = false;
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY < 20 && !popupShown) {
+      popupShown = true;
+      document.getElementById('exitPopup').classList.add('show');
+    }
+  });
+
+  // Close popup on overlay click
+  document.getElementById('exitPopup').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('show');
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.borderBottomColor = window.scrollY > 100 ? 'rgba(212,175,55,0.15)' : 'rgba(212,175,55,0.08)';
+  });
+</script>
+</body>
+</html>
